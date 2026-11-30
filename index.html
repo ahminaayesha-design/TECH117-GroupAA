@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Collision Warning System</title>
+  <title>Ultra Radar System </title>
 
   <!-- Prism.js syntax highlighting -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
@@ -51,7 +51,7 @@
     style="position: fixed; bottom: 24px; right: 24px; padding: 10px 16px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.15); font-size: 0.9rem; z-index: 2000;">Print
     This Page</button>
 
-  <h1 id="top">Collision Warning System</h1>
+  <h1 id="top">Ultra Radar System</h1>
   <div id="print-hero" style="display:none;">
     <img src="" alt="Print Hero Image">
   </div>
@@ -62,29 +62,24 @@
     <p><strong>Instructor:</strong> Ph.D. Ana Rodrigues</p>
     <p><strong>Team Members:</strong></p>
     <ul>
-      <li>Ada Lovelace</li>
-      <li>Grace Hopper</li>
-      <li>Alan Turing</li>
-      <li>Charles Babbage</li>
+      <li>Ahmina Ayesha</li>
     </ul>
   </section>
 
   <section id="introduction">
     <h2>Introduction & Problem Context</h2>
-    <p>Urban mobility and tight-space maneuvering pose constant challenges for drivers, pedestrians, and industrial
-      operators who face blind spots and spatial miscalculations leading to frequent low-speed collisions and property
-      damage. Traditional mechanical mirrors and manual checks often fail to provide real-time spatial awareness,
-      resulting in costly fender-benders, warehouse accidents, and pedestrian safety hazards in confined environments.
-      Addressing this persistent hazard requires accessible, low-cost sensor technologies that deliver immediate,
-      intuitive feedback before spatial boundaries are breached.</p>
+    <p>This servo-mounted ultrasonic radar system actively sweeps its surroundings to detect obstacles and trigger immediate visual alerts. 
+      By providing continuous spatial awareness, it addresses real-world safety and operational challenges caused by blind spots, low visibility, or 
+      repetitive monitoring. Its applications span low-visibility and nighttime vehicle navigation, cost-effective alternatives to expensive commercial 
+      safety tech, autonomous robot and AGV guidance, hazardous machinery perimeter monitoring, home security, and assistive devices.</p>
 
     <h2>Project Description</h2>
-    <p>This embedded systems project implements a proximity-based warning mechanism using an Arduino Uno microcontroller
-      integrated with an HC-SR04 ultrasonic sensor, a passive buzzer, and a tri-color LED array. By calculating the
-      time-of-flight of high-frequency sound waves, the system dynamically measures distances to nearby obstacles and
-      translates spatial data into escalating auditory and visual cues. Green, yellow, and red LEDs light up
-      sequentially as distance decreases, complemented by a variable-frequency buzzer tone that mimics modern automotive
-      reversing sensor networks.</p>
+    <p>This embedded systems project implements an automated ultrasonic radar system using an Arduino Uno microcontroller,
+      an HC-SR04 ultrasonic distance sensor, a micro servo motor, and dual status LEDs. Mounted to sweep across a defined 
+      angular field of view, the servo-driven sensor emits high-frequency ultrasonic pulses and calculates target proximity 
+      using acoustic time-of-flight measurements. Based on real-time distance thresholds, the system provides immediate visual 
+      feedback—illuminating a green LED when the detection zone is clear and triggering a red warning LED whenever an obstacle
+      breaches close range.</p>
 
     <h2>Connection to WHO Goals</h2>
     <p>This project directly aligns with the World Health Organization's Sustainable Development Goal 3: Good Health and

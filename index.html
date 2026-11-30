@@ -11,6 +11,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
 
   <link rel="icon" type="image/png" href="img/favicon.png">
 
@@ -295,13 +296,13 @@
   </section>
 
   <section id="code">
-    <h2>Arduino Code</h2>
+    <h2>Ultrasonic Radar Code</h2>
     <p>The following Arduino code controls the system, lighting LEDs and activating the buzzer based on distance
       readings from the HC-SR04 sensor.</p>
     <div class="code-container" style="position: relative;">
       <button class="copy-btn" onclick="copyCode()"
         style="position:absolute; top:8px; right:8px; z-index:10;">Copy</button>
-      <pre class="line-numbers"><code id="arduinoCode" class="language-cpp">
+      <pre class="line-numbers"><code id="arduinoCode" class="language-java">
 // UltraSonic Radar System
 // Author: Ahmina Ayesha
 // Oct 30th 2025
@@ -310,7 +311,7 @@
 
         
 //includes        
-#include <Servo.h>
+#include &lt;Servo.h&gt;
 
 //LED pins  
 const int trigPin = 12;
@@ -367,6 +368,10 @@ int calculateDistance(){
     distance = duration * 0.034 / 2;
     return distance;
 }
+</code></pre>
+    </div>
+  </section>
+
 <section id="arduino-code">
     <h2>Arduino Code</h2>
     <p>The following Arduino code controls the system, lighting LEDs and activating the buzzer based on distance
@@ -444,6 +449,20 @@ int calculateDistance(){
   <section id="processing-code">
     <h2>Processing Code</h2>
     <p>The following is the code for the processing image</p>
+    <h3>How to download and visualize the Processing code</h3>
+    <ol>
+      <li>Download and install Processing (free) from <a href="https://processing.org/download" target="_blank"
+          rel="noopener">processing.org</a>.</li>
+      <li>Upload the Arduino code above to the Arduino UNO first, with the sensor and servo wired as shown in the
+        circuit diagram.</li>
+      <li>Close the Arduino IDE Serial Monitor and Serial Plotter. Only one program can use the COM port at a time.</li>
+      <li>Open Processing, create a new sketch and paste in the code below (use the Copy button).</li>
+      <li>Find your port in Arduino IDE under Tools &rarr; Port, then change <code>"COM6"</code> in
+        <code>setup()</code> to match it. The baud rate must stay at 9600.</li>
+      <li>Click the Run button. The radar window opens, and the sweep line follows the servo.</li>
+      <li>Place an object about 5&ndash;40 cm in front of the sensor. The sweep marks it with a red line where
+        it detects the object.</li>
+    </ol>
     <div class="code-container" style="position: relative;">
       <button class="copy-btn" onclick="copyCode('processingCode')"
         style="position:absolute; top:8px; right:8px; z-index:10;">Copy</button>

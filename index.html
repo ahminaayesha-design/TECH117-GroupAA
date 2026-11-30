@@ -42,7 +42,7 @@
       <li><a href="#environment">Environment</a></li>
       <li><a href="#bom">BoM</a></li>
       <li><a href="#prototype">Prototype</a></li>
-      <li><a href="#code">Code</a></li>
+      <li><a href="#arduino-code">Code</a></li>
       <li><a href="#conclusion">Conclusion</a></li>
       <li><a href="#references">References</a></li>
     </ul>
@@ -95,21 +95,21 @@
     <h2>System Limitations</h2>
     <ul>
       <li>
-        <strong>Acoustic Reflection & Surface Absorption: Because the HC-SR04 relies on ultrasonic sound waves, soft, porous materials 
+        <strong>Acoustic Reflection &amp; Surface Absorption:</strong> Because the HC-SR04 relies on ultrasonic sound waves, soft, porous materials 
           (such as fabric or foam) can absorb sound rather than reflect it, while steeply angled surfaces can deflect echoes away from the receiver, 
-          resulting in missed detections or inaccurate distance readings. </strong> 
+          resulting in missed detections or inaccurate distance readings. 
       </li>
       <li>
-        <strong>Maximum Range & Blind Spots: The HC-SR04 sensor has an effective operating range of approximately 2 cm to 400 cm with a 15-degree 
-          measuring angle. Objects closer than 2 cm fall into a dead zone, and narrow objects between servo sweep intervals may go undetected. </strong> 
+        <strong>Maximum Range &amp; Blind Spots:</strong> The HC-SR04 sensor has an effective operating range of approximately 2 cm to 400 cm with a 15-degree 
+          measuring angle. Objects closer than 2 cm fall into a dead zone, and narrow objects between servo sweep intervals may go undetected. 
       </li>
       <li>
-        <strong>Environmental Interference: Ambient ultrasonic noise, extreme temperature fluctuations (which alter the speed of sound in air), and physical 
-          vibrations from the micro servo motor can introduce signal noise and trigger false proximity alerts.</strong>
+        <strong>Environmental Interference:</strong> Ambient ultrasonic noise, extreme temperature fluctuations (which alter the speed of sound in air), and physical 
+          vibrations from the micro servo motor can introduce signal noise and trigger false proximity alerts.
       </li>
       <li>
-        <strong>Sweep Latency: Because the sensor is mechanically rotated by a micro servo rather than using a stationary sensor array, there is an inherent scan delay
-          between sweeps, limiting its effectiveness for tracking fast-moving obstacles. </strong> 
+        <strong>Sweep Latency:</strong> Because the sensor is mechanically rotated by a micro servo rather than using a stationary sensor array, there is an inherent scan delay
+          between sweeps, limiting its effectiveness for tracking fast-moving obstacles. 
       </li>
     </ul>
 
@@ -295,152 +295,95 @@
     <img id="prototypeImage" src="Radar circuit.jpg" alt="Radar system prototype">
   </section>
 
-  <section id="code">
-    <h2>Ultrasonic Radar Code</h2>
-    <p>The following Arduino code controls the system, lighting LEDs and activating the buzzer based on distance
-      readings from the HC-SR04 sensor.</p>
-    <div class="code-container" style="position: relative;">
-      <button class="copy-btn" onclick="copyCode()"
-        style="position:absolute; top:8px; right:8px; z-index:10;">Copy</button>
-      <pre class="line-numbers"><code id="arduinoCode" class="language-java">
-// UltraSonic Radar System
-// Author: Ahmina Ayesha
-// Oct 30th 2025
-//If distance is greater than 30 Red LED will light up
-//If distance is smaller than 30 Green LED will light up 
-
-        
-//includes        
-#include &lt;Servo.h&gt;
-
-//LED pins  
-const int trigPin = 12;
-const int echoPin = 11;
-const int ledRedPin = 7;   
-const int ledGreenPin = 6; 
-long duration;
-int distance;
-Servo myServo;
-
-//PINS I/O  
-void setup() {
-    pinMode(trigPin, OUTPUT); 
-    pinMode(echoPin, INPUT);
-    pinMode(ledRedPin, OUTPUT);  
-    pinMode(ledGreenPin, OUTPUT);
-    Serial.begin(9600);
-    myServo.attach(9);
-}
-
-void loop() {
-    
-    for(int i=15; i<=165; i++){
-        myServo.write(i);
-        delay(30);
-        distance = calculateDistance();
-        Serial.print(i); 
-        Serial.print(","); 
-        Serial.print(distance);
-        Serial.print(".");
-        
-        
-        if(distance < 30){ 
-            digitalWrite(ledRedPin, HIGH); 
-            digitalWrite(ledGreenPin, LOW);  
-        } else {
-            digitalWrite(ledRedPin, LOW);    
-            digitalWrite(ledGreenPin, HIGH); 
-        }
-    }
-    
-    
-    delay(1000);
-}
-
-int calculateDistance(){
-    digitalWrite(trigPin, LOW);
-    delayMicroseconds(2);
-  
-    digitalWrite(trigPin, HIGH);
-    delayMicroseconds(10);
-    digitalWrite(trigPin, LOW);
-    duration = pulseIn(echoPin, HIGH);
-    distance = duration * 0.034 / 2;
-    return distance;
-}
-</code></pre>
-    </div>
-  </section>
-
 <section id="arduino-code">
     <h2>Arduino Code</h2>
-    <p>The following Arduino code controls the system, lighting LEDs and activating the buzzer based on distance
-      readings from the HC-SR04 sensor.</p>
+    <p>The following Arduino code sweeps the servo from 0&deg; to 180&deg; and back, reads the distance from the
+      HC-SR04 sensor at each angle, and sends the angle and distance over serial.</p>
     <div class="code-container" style="position: relative;">
       <button class="copy-btn" onclick="copyCode('arduinoCode')"
         style="position:absolute; top:8px; right:8px; z-index:10;">Copy</button>
       <pre class="line-numbers">
         <code id="arduinoCode" class="language-cpp">
-// UltraSonic Radar System
-// Author: Ahmina Ayesha
-// Oct 30th 2025
-// If distance is smaller than 30 Red LED will light up
-// If distance is greater than 30 Green LED will light up 
-
-// includes        
 #include &lt;Servo.h&gt;
 
-// LED pins  
-const int trigPin = 12;
-const int echoPin = 11;
-const int ledRedPin = 7;   
-const int ledGreenPin = 6; 
-long duration;
-int distance;
+// --- Pin Definitions ---
+const int SERVO_PIN = 11;
+const int TRIG_PIN = 8;
+const int ECHO_PIN = 9;
+
+// --- Constants for Servo ---
+const int MIN_ANGLE = 0;
+const int MAX_ANGLE = 180;
+const int ANGLE_STEP = 1;
+const int SWEEP_DELAY = 15; // Delay between servo movements in milliseconds
+
+// --- Constants for Ultrasonic Sensor ---
+// The speed of sound is 343 m/s or 29.1 microseconds per centimeter.
+// The pulseIn() function measures the round trip time.
+// So, the distance in cm is (duration / 2) / 29.1 = duration / 58.2
+const float SOUND_SPEED_FACTOR = 58.2; 
+
 Servo myServo;
 
-// PINS I/O  
 void setup() {
-    pinMode(trigPin, OUTPUT); 
-    pinMode(echoPin, INPUT);
-    pinMode(ledRedPin, OUTPUT);  
-    pinMode(ledGreenPin, OUTPUT);
-    Serial.begin(9600);
-    myServo.attach(9);
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  myServo.attach(SERVO_PIN);
+  Serial.begin(9600);
 }
 
 void loop() {
-    for(int i=15; i&lt;=165; i++){
-        myServo.write(i);
-        delay(30);
-        distance = calculateDistance();
-        Serial.print(i); 
-        Serial.print(","); 
-        Serial.print(distance);
-        Serial.print(".");
-        
-        if(distance &lt; 30){ 
-            digitalWrite(ledRedPin, HIGH); 
-            digitalWrite(ledGreenPin, LOW);  
-        } else {
-            digitalWrite(ledRedPin, LOW);    
-            digitalWrite(ledGreenPin, HIGH); 
-        }
-    }
-    
-    delay(1000);
+  // Sweep from MIN_ANGLE to MAX_ANGLE
+  sweepAndMeasure(MIN_ANGLE, MAX_ANGLE, ANGLE_STEP);
+  
+  // Sweep back from MAX_ANGLE to MIN_ANGLE
+  sweepAndMeasure(MAX_ANGLE, MIN_ANGLE, -ANGLE_STEP);
 }
 
-int calculateDistance(){
-    digitalWrite(trigPin, LOW);
-    delayMicroseconds(2);
-  
-    digitalWrite(trigPin, HIGH);
-    delayMicroseconds(10);
-    digitalWrite(trigPin, LOW);
-    duration = pulseIn(echoPin, HIGH);
-    distance = duration * 0.034 / 2;
-    return distance;
+/**
+ * @brief Sweeps the servo motor and measures the distance at each step.
+ * @param startAngle The starting angle of the sweep.
+ * @param endAngle The ending angle of the sweep.
+ * @param step The increment or decrement for the angle.
+ */
+void sweepAndMeasure(int startAngle, int endAngle, int step) {
+  for (int angle = startAngle; (step &gt; 0) ? (angle &lt;= endAngle) : (angle &gt;= endAngle); angle += step) {
+    myServo.write(angle);
+    delay(SWEEP_DELAY);
+    int distance = calculateDistance();
+    printData(angle, distance);
+  }
+}
+
+/**
+ * @brief Calculates the distance using the ultrasonic sensor.
+ * @return The calculated distance in centimeters.
+ */
+int calculateDistance() {
+  // Trigger the ultrasonic sensor
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  // Read the echo pulse
+  long duration = pulseIn(ECHO_PIN, HIGH);
+
+  // Calculate the distance in centimeters
+  return static_cast&lt;int&gt;(duration / SOUND_SPEED_FACTOR);
+}
+
+/**
+ * @brief Prints the angle and distance data to the Serial Monitor.
+ * @param angle The current angle of the servo.
+ * @param distance The measured distance.
+ */
+void printData(int angle, int distance) {
+  Serial.print(angle);
+  Serial.print(",");
+  Serial.print(distance);
+  Serial.print(".");
 }
       </code></pre>
     </div>

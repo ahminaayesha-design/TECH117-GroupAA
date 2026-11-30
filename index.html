@@ -11,7 +11,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
 
   <link rel="icon" type="image/png" href="img/favicon.png">
 
@@ -40,4 +39,663 @@
       <li><a href="#introduction">Introduction</a></li>
       <li><a href="#circuit-diagram">Circuit</a></li>
       <li><a href="#environment">Environment</a></li>
-      <li><a href="#bom
+      <li><a href="#bom">BoM</a></li>
+      <li><a href="#prototype">Prototype</a></li>
+      <li><a href="#code">Code</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+      <li><a href="#references">References</a></li>
+    </ul>
+  </nav>
+
+  <button class="print-button" onclick="window.print()"
+    style="position: fixed; bottom: 24px; right: 24px; padding: 10px 16px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.15); font-size: 0.9rem; z-index: 2000;">Print
+    This Page</button>
+
+  <h1 id="top">UltraSonic Radar System</h1>
+  <div id="print-hero" style="display:none;">
+    <img src="" alt="Print Hero Image">
+  </div>
+
+  <section id="information">
+    <h2>Project Information</h2>
+    <p><strong>Course:</strong> TECH 117 (Computer Engineering Technology, Fall 2025)</p>
+    <p><strong>Instructor:</strong> Ph.D. Ana Rodrigues</p>
+    <p><strong>Team Members:</strong></p>
+    <ul>
+      <li>Ahmina Ayesha</li>
+    </ul>
+  </section>
+
+  <section id="introduction">
+    <h2>Introduction & Problem Context</h2>
+    <p>This servo-mounted ultrasonic radar system actively sweeps its surroundings to detect obstacles and trigger immediate visual alerts. 
+      By providing continuous spatial awareness, it addresses real-world safety and operational challenges caused by blind spots, low visibility, or 
+      repetitive monitoring. Its applications span low-visibility and nighttime vehicle navigation, cost-effective alternatives to expensive commercial 
+      safety tech, autonomous robot and AGV guidance, hazardous machinery perimeter monitoring, home security, and assistive devices.</p>
+
+    <h2>Project Description</h2>
+    <p>This embedded systems project implements an automated ultrasonic radar system using an Arduino Uno microcontroller,
+      an HC-SR04 ultrasonic distance sensor, a micro servo motor, and dual status LEDs. Mounted to sweep across a defined 
+      angular field of view, the servo-driven sensor emits high-frequency ultrasonic pulses and calculates target proximity 
+      using acoustic time-of-flight measurements. Based on real-time distance thresholds, the system provides immediate visual 
+      feedback—illuminating a green LED when the detection zone is clear and triggering a red warning LED whenever an obstacle
+      breaches close range.</p>
+
+    <h2>Goals</h2>
+    <p> The primary objective of this project is to design and build a low-cost, real-time obstacle detection prototype capable of scanning a 
+      180-degree field of view and alerting users to nearby hazards within a defined proximity threshold (e.g., under 40 cm). Key technical goals include 
+      achieving reliable acoustic time-of-flight distance calculations, minimizing false positives through signal filtering, and delivering instantaneous visual 
+      alerts via dual-state LED indicators. 
+
+      On a broader scale, this prototype aligns with the World Health Organization’s Sustainable Development Goal 3 (Target 3.6), which aims to halve global deaths 
+      and injuries from road traffic accidents. By demonstrating an accessible, low-cost spatial awareness system, the project supports safer mobility, collision
+      prevention, and workplace hazard monitoring where commercial LiDAR or automotive radar systems are cost prohibitive. </p>
+
+    <h2>System Limitations</h2>
+    <ul>
+      <li>
+        <strong>Acoustic Reflection & Surface Absorption: Because the HC-SR04 relies on ultrasonic sound waves, soft, porous materials 
+          (such as fabric or foam) can absorb sound rather than reflect it, while steeply angled surfaces can deflect echoes away from the receiver, 
+          resulting in missed detections or inaccurate distance readings. </strong> 
+      </li>
+      <li>
+        <strong>Maximum Range & Blind Spots: The HC-SR04 sensor has an effective operating range of approximately 2 cm to 400 cm with a 15-degree 
+          measuring angle. Objects closer than 2 cm fall into a dead zone, and narrow objects between servo sweep intervals may go undetected. </strong> 
+      </li>
+      <li>
+        <strong>Environmental Interference: Ambient ultrasonic noise, extreme temperature fluctuations (which alter the speed of sound in air), and physical 
+          vibrations from the micro servo motor can introduce signal noise and trigger false proximity alerts.</strong>
+      </li>
+      <li>
+        <strong>Sweep Latency: Because the sensor is mechanically rotated by a micro servo rather than using a stationary sensor array, there is an inherent scan delay
+          between sweeps, limiting its effectiveness for tracking fast-moving obstacles. </strong> 
+      </li>
+    </ul>
+
+     <h2>Analysis</h2>
+    <p>The system needs to use an ultrasonic sensor to constantly measure distances from 2 cm to 400 cm accurately. It
+      should show three warning levels using lights and a buzzer:</p>
+    <p>It also needs to run reliably on standard 5V USB power, use very little electricity, and react instantly in
+      different environments.</p>
+     <ul>
+      <li>Red light for distances (< 10 cm).</li>
+      <li>Green light for distances (> 10 cm).</li>
+    </ul>
+  </section>
+  
+
+  <section id="circuit-diagram">
+    <h2>Circuit Diagram</h2>
+    <p>The ultrasonic sensor measures distance; the Arduino activates LEDs according to distance </p>
+    <img src="Circuit diagram.png" alt="Arduino UltraSonic Radar">
+  </section>
+
+  <section id="environment">
+    <h2>Environmental Impact Assessment</h2>
+    <p>To find the best way to measure distance, we compared our ultrasonic sensor to infrared and LiDAR sensors. The table below shows their pros, cons, and environmental impact.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Evaluation Area</th>
+          <th>Ultrasonic Sensor (HC-SR04)<br><em>(Our Choice)</em></th>
+          <th>Infrared (IR) Sensor</th>
+          <th>Mini LiDAR / ToF Sensor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Advantages</strong></td>
+          <td>
+            <ul>
+              <li>Very cheap (~$3.95) and easy to find.</li>
+              <li>Works in any lighting and ignores object color.</li>
+              <li>Connects easily to an Arduino.</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li>Fast response time with a narrower beam.</li>
+              <li>Small size and low cost (~$10–$15).</li>
+              <li>Not affected by sound or echoes.</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li>Very high precision and fast updates.</li>
+              <li>Narrow laser beam avoids false triggers.</li>
+              <li>Works well on most surfaces.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Disadvantages</strong></td>
+          <td>
+            <ul>
+              <li>Can miss soft or angled surfaces that absorb sound.</li>
+              <li>Wide detection cone makes precise targeting harder.</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li>Fails in bright sunlight or strong room light.</li>
+              <li>Does not work well on dark, shiny, or clear glass surfaces.</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li>Much more expensive ($15–$50+).</li>
+              <li>Requires more complex code and setup.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Sustainability Evaluation</strong></td>
+          <td>
+            <ul>
+              <li><strong>Energy:</strong> Uses very little power (~15 mA), great for USB or solar power.</li>
+              <li><strong>Waste:</strong> Parts are durable and easy to reuse, reducing electronic waste.</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li><strong>Energy:</strong> Uses slightly more power (~30–40 mA) to shine its light continuously.</li>
+              <li><strong>Waste:</strong> Optical lenses and diodes are harder to recycle if broken.</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li><strong>Energy:</strong> Uses the most power (up to 100 mA), draining batteries faster.</li>
+              <li><strong>Waste:</strong> Complex microchips and lasers create a larger environmental footprint.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="bom">
+    <h2>Bill of Materials (BoM)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Unit Price</th>
+          <th>Subtotal</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Arduino Uno Rev3</td>
+          <td>1</td>
+          <td>$27.60</td>
+          <td>$27.60</td>
+          <td><a href="https://store-usa.arduino.cc/products/arduino-uno-rev3">Arduino Store</a></td>
+        </tr>
+        <tr>
+          <td>Micro Servo Motor</td>
+          <td>1</td>
+          <td>$4.50</td>
+          <td>$4.50</td>
+          <td><a href="https://www.amazon.ca/s?k=servo&crid=K9K27W5CVNVV&sprefix=servo%2Caps%2C177&ref=nb_sb_noss_1" > Amazon Store</a></td>
+        </tr>
+        <tr>
+          <td>HC-SR04 Ultrasonic Sensor</td>
+          <td>1</td>
+          <td>$3.95</td>
+          <td>$3.95</td>
+          <td><a href="https://www.adafruit.com/product/3942">Adafruit</a></td>
+        </tr>
+      
+        <tr>
+          <td>LEDs (Red, Green)</td>
+          <td>2</td>
+          <td>$0.20</td>
+          <td>$0.40</td>
+          <td>Adafruit</td>
+        </tr>
+        <tr>
+          <td>220 Ω Resistors</td>
+          <td>2</td>
+          <td>$0.03</td>
+          <td>$0.06</td>
+          <td>Adafruit</td>
+        </tr>
+        <tr>
+          <td>Breadboard</td>
+          <td>1</td>
+          <td>$4.95</td>
+          <td>$4.95</td>
+          <td><a href="https://www.adafruit.com/product/64">Adafruit</a></td>
+        </tr>
+        <tr>
+          <td>Jumper Wires</td>
+          <td>1 set</td>
+          <td>$3.50</td>
+          <td>$3.50</td>
+          <td><a href="https://www.sparkfun.com/jumper-wires-standard-7-m-m-30-awg-30-pack.html">SparkFun</a></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">Estimated Total</td>
+          <td>$41.64</td>
+          <td>—</td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <section id="prototype">
+    <h2>Prototype</h2>
+    <p>The following image shows the assembled prototype on a breadboard.</p>
+    <img id="prototypeImage" src="Radar circuit.jpg" alt="Radar system prototype">
+  </section>
+
+  <section id="code">
+    <h2>Arduino Code</h2>
+    <p>The following Arduino code controls the system, lighting LEDs and activating the buzzer based on distance
+      readings from the HC-SR04 sensor.</p>
+    <div class="code-container" style="position: relative;">
+      <button class="copy-btn" onclick="copyCode()"
+        style="position:absolute; top:8px; right:8px; z-index:10;">Copy</button>
+      <pre class="line-numbers"><code id="arduinoCode" class="language-cpp">
+// UltraSonic Radar System
+// Author: Ahmina Ayesha
+// Oct 30th 2025
+//If distance is greater than 30 Red LED will light up
+//If distance is smaller than 30 Green LED will light up 
+
+        
+//includes        
+#include <Servo.h>
+
+//LED pins  
+const int trigPin = 12;
+const int echoPin = 11;
+const int ledRedPin = 7;   
+const int ledGreenPin = 6; 
+long duration;
+int distance;
+Servo myServo;
+
+//PINS I/O  
+void setup() {
+    pinMode(trigPin, OUTPUT); 
+    pinMode(echoPin, INPUT);
+    pinMode(ledRedPin, OUTPUT);  
+    pinMode(ledGreenPin, OUTPUT);
+    Serial.begin(9600);
+    myServo.attach(9);
+}
+
+void loop() {
+    
+    for(int i=15; i<=165; i++){
+        myServo.write(i);
+        delay(30);
+        distance = calculateDistance();
+        Serial.print(i); 
+        Serial.print(","); 
+        Serial.print(distance);
+        Serial.print(".");
+        
+        
+        if(distance < 30){ 
+            digitalWrite(ledRedPin, HIGH); 
+            digitalWrite(ledGreenPin, LOW);  
+        } else {
+            digitalWrite(ledRedPin, LOW);    
+            digitalWrite(ledGreenPin, HIGH); 
+        }
+    }
+    
+    
+    delay(1000);
+}
+
+int calculateDistance(){
+    digitalWrite(trigPin, LOW);
+    delayMicroseconds(2);
+  
+    digitalWrite(trigPin, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(trigPin, LOW);
+    duration = pulseIn(echoPin, HIGH);
+    distance = duration * 0.034 / 2;
+    return distance;
+}
+      </code>
+ <section id="code">
+    <h2>Arduino Code</h2>
+    <p>The following Arduino code controls the system, lighting LEDs and activating the buzzer based on distance
+      readings from the HC-SR04 sensor.</p>
+    <div class="code-container" style="position: relative;">
+      <button class="copy-btn" onclick="copyCode('arduinoCode')"
+        style="position:absolute; top:8px; right:8px; z-index:10;">Copy</button>
+      <pre class="line-numbers"><code id="arduinoCode" class="language-cpp">
+// UltraSonic Radar System
+// Author: Ahmina Ayesha
+// Oct 30th 2025
+// If distance is smaller than 30 Red LED will light up
+// If distance is greater than 30 Green LED will light up 
+
+// includes        
+#include &lt;Servo.h&gt;
+
+// LED pins  
+const int trigPin = 12;
+const int echoPin = 11;
+const int ledRedPin = 7;   
+const int ledGreenPin = 6; 
+long duration;
+int distance;
+Servo myServo;
+
+// PINS I/O  
+void setup() {
+    pinMode(trigPin, OUTPUT); 
+    pinMode(echoPin, INPUT);
+    pinMode(ledRedPin, OUTPUT);  
+    pinMode(ledGreenPin, OUTPUT);
+    Serial.begin(9600);
+    myServo.attach(9);
+}
+
+void loop() {
+    for(int i=15; i&lt;=165; i++){
+        myServo.write(i);
+        delay(30);
+        distance = calculateDistance();
+        Serial.print(i); 
+        Serial.print(","); 
+        Serial.print(distance);
+        Serial.print(".");
+        
+        if(distance &lt; 30){ 
+            digitalWrite(ledRedPin, HIGH); 
+            digitalWrite(ledGreenPin, LOW);  
+        } else {
+            digitalWrite(ledRedPin, LOW);    
+            digitalWrite(ledGreenPin, HIGH); 
+        }
+    }
+    
+    delay(1000);
+}
+
+int calculateDistance(){
+    digitalWrite(trigPin, LOW);
+    delayMicroseconds(2);
+  
+    digitalWrite(trigPin, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(trigPin, LOW);
+    duration = pulseIn(echoPin, HIGH);
+    distance = duration * 0.034 / 2;
+    return distance;
+}
+      </code></pre>
+    </div>
+
+    <h2>Processing Code</h2>
+    <p>The following is the code for the processing image</p>
+    <div class="code-container" style="position: relative;">
+      <button class="copy-btn" onclick="copyCode('processingCode')"
+        style="position:absolute; top:8px; right:8px; z-index:10;">Copy</button>
+      <pre class="line-numbers"><code id="processingCode" class="language-java">
+import processing.serial.*; 
+import java.awt.event.KeyEvent; 
+import java.io.IOException;
+Serial myPort;
+// defines variables
+String angle="";
+String distance="";
+String data="";
+String noObject;
+float pixsDistance;
+int iAngle, iDistance;
+int index1=0;
+int index2=0;
+PFont orcFont;
+
+void setup() {
+  size (1200, 700); 
+  smooth();
+  myPort = new Serial(this,"COM6", 9600); // change your comport as in the arduino ide
+  myPort.bufferUntil('.');
+}
+
+void draw() {
+  fill(98,245,31);
+  noStroke();
+  fill(0,4); 
+  rect(0, 0, width, height-height*0.065); 
+  
+  fill(98,245,31); 
+
+  drawRadar(); 
+  drawLine();
+  drawObject();
+  drawText();
+}
+
+void serialEvent (Serial myPort) { 
+  data = myPort.readStringUntil('.');
+  data = data.substring(0,data.length()-1);
+  
+  index1 = data.indexOf(","); 
+  angle= data.substring(0, index1); 
+  distance= data.substring(index1+1, data.length()); 
+  
+  // converts the String variables into Integer
+  iAngle = int(angle);
+  iDistance = int(distance);
+}
+
+void drawRadar() {
+  pushMatrix();
+  translate(width/2,height-height*0.074); 
+  noFill();
+  strokeWeight(2);
+  stroke(98,245,31);
+  // draws the arc lines
+  arc(0,0,(width-width*0.0625),(width-width*0.0625),PI,TWO_PI);
+  arc(0,0,(width-width*0.27),(width-width*0.27),PI,TWO_PI);
+  arc(0,0,(width-width*0.479),(width-width*0.479),PI,TWO_PI);
+  arc(0,0,(width-width*0.687),(width-width*0.687),PI,TWO_PI);
+  // draws the angle lines
+  line(-width/2,0,width/2,0);
+  line(0,0,(-width/2)*cos(radians(30)),(-width/2)*sin(radians(30)));
+  line(0,0,(-width/2)*cos(radians(60)),(-width/2)*sin(radians(60)));
+  line(0,0,(-width/2)*cos(radians(90)),(-width/2)*sin(radians(90)));
+  line(0,0,(-width/2)*cos(radians(120)),(-width/2)*sin(radians(120)));
+  line(0,0,(-width/2)*cos(radians(150)),(-width/2)*sin(radians(150)));
+  line((-width/2)*cos(radians(30)),0,width/2,0);
+  popMatrix();
+}
+
+void drawObject() {
+  pushMatrix();
+  translate(width/2,height-height*0.074);
+  strokeWeight(9);
+  stroke(255,10,10); // red color
+  pixsDistance = iDistance*((height-height*0.1666)*0.025); 
+  // limiting the range to 40 cms
+  if(iDistance &lt; 40){
+    // draws the object according to the angle and the distance
+    line(pixsDistance*cos(radians(iAngle)),-pixsDistance*sin(radians(iAngle)),(width-width*0.505)*cos(radians(iAngle)),-(width-width*0.505)*sin(radians(iAngle)));
+  }
+  popMatrix();
+}
+
+void drawLine() {
+  pushMatrix();
+  strokeWeight(9);
+  stroke(30,250,60);
+  translate(width/2,height-height*0.074); 
+  line(0,0,(height-height*0.12)*cos(radians(iAngle)),-(height-height*0.12)*sin(radians(iAngle))); 
+  popMatrix();
+}
+
+void drawText() { 
+  pushMatrix();
+  if(iDistance &gt; 40) {
+    noObject = "Out of Range";
+  } else {
+    noObject = "In Range";
+  }
+  fill(0,0,0);
+  noStroke();
+  rect(0, height-height*0.0648, width, height);
+  fill(98,245,31);
+  textSize(25);
+  
+  text("10cm",width-width*0.3854,height-height*0.0833);
+  text("20cm",width-width*0.281,height-height*0.0833);
+  text("30cm",width-width*0.177,height-height*0.0833);
+  text("40cm",width-width*0.0729,height-height*0.0833);
+  textSize(40);
+  text("Zeno_Modiff", width-width*0.875, height-height*0.0277);
+  text("Angle: " + iAngle +" °", width-width*0.48, height-height*0.0277);
+  text("Distance: ", width-width*0.26, height-height*0.0277);
+  if(iDistance &lt; 40) {
+    text("        " + iDistance +" cm", width-width*0.225, height-height*0.0277);
+  }
+  textSize(25);
+  fill(98,245,60);
+  translate((width-width*0.4994)+width/2*cos(radians(30)),(height-height*0.0907)-width/2*sin(radians(30)));
+  rotate(-radians(-60));
+  text("30°",0,0);
+  resetMatrix();
+  translate((width-width*0.503)+width/2*cos(radians(60)),(height-height*0.0888)-width/2*sin(radians(60)));
+  rotate(-radians(-30));
+  text("60°",0,0);
+  resetMatrix();
+  translate((width-width*0.507)+width/2*cos(radians(90)),(height-height*0.0833)-width/2*sin(radians(90)));
+  rotate(radians(0));
+  text("90°",0,0);
+  resetMatrix();
+  translate(width-width*0.513+width/2*cos(radians(120)),(height-height*0.07129)-width/2*sin(radians(120)));
+  rotate(radians(-30));
+  text("120°",0,0);
+  resetMatrix();
+  translate((width-width*0.5104)+width/2*cos(radians(150)),(height-height*0.0574)-width/2*sin(radians(150)));
+  rotate(radians(-60));
+  text("150°",0,0);
+  popMatrix(); 
+}
+      </code></pre>
+    </div>
+
+    <script>
+      function copyCode(elementId) {
+        const code = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          alert('Code copied to clipboard!');
+        });
+      }
+    </script>
+  </section>
+
+    <script>
+      function copyCode() {
+        const code = document.getElementById('arduinoCode').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          alert('Code copied to clipboard!');
+        });
+      }
+    </script>
+  </section>
+
+
+ <section id="conclusion">
+    <h2>Conclusion & Reflections</h2>
+    <p>
+      This project successfully shows how an Arduino and an ultrasonic sensor can work together to create an affordable, practical spatial awareness system.
+    </p>
+
+    <h3>What i Learned</h3>
+    <ul>
+      <li>
+        <strong>How Ultrasonic Sensors Work:</strong> I learned how sound waves bounce off objects and how to calculate the time it takes to measure exact distances. 
+      </li>
+      <li>
+        <strong>Programming Conditional Controls:</strong> I learned how to change the code provided to support system's behavior: switching between green and red lights  depending on how close an object is. Also learned how the application processing works to output a radar image to show objects close by.  
+      </li>
+      <li>
+        <strong>Hands-on Circuit Building:</strong> I gained practical experience wiring components on a breadboard, choosing the right resistors, and testing our hardware safely. 
+      </li>
+    </ul>
+
+    <h3>Challenge and Solution</h3>
+    <p>
+      <strong>Challenge:</strong> The code provided was not working properly at first and I had trouble figuring out how to run the radar.pde application to generate the radar image. Also the code was giving errors at first and the lights were blinking too fast.
+    </p>
+    <p>
+      <strong>Solution:</strong> Fixed this issue by downloading a different set of code for both arduino and the processing app. For the detection error I decreased the distance for detection and that fixed the issue. 
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>References</h2>
+    <ul>
+      <li>
+        Arduino Project Hub. (n.d.).
+        <em>Ultrasonic sensor projects.</em>
+        Arduino Project Hub.
+        <a href="https://projecthub.arduino.cc/projects/tags/ultrasonic-sensor" target="_blank"
+          rel="noopener noreferrer">
+          https://projecthub.arduino.cc/projects/tags/ultrasonic-sensor
+        </a>
+      </li>
+      <li>
+        Arduino Project Hub. (n.d.).
+        <em>Buzzer projects.</em>
+        Arduino Project Hub.
+        <a href="https://create.arduino.cc/projecthub/projects/tags/buzzer" target="_blank" rel="noopener noreferrer">
+          https://create.arduino.cc/projecthub/projects/tags/buzzer
+        </a>
+      </li>
+      <li>
+        Arduino Project Hub. (n.d.).
+        <em>LED projects.</em>
+        Arduino Project Hub.
+        <a href="https://projecthub.arduino.cc/projects/tags/led" target="_blank" rel="noopener noreferrer">
+          https://projecthub.arduino.cc/projects/tags/led
+        </a>
+      </li>
+      <li>
+        Instructables. (n.d.).
+        <em>Distance measurement using ultrasonic sensor.</em>
+        Instructables.
+        <a href="https://www.instructables.com/Arduino-Distance-Measurement-Using-Ultrasonic-Senso/" target="_blank"
+          rel="noopener noreferrer">
+          https://www.instructables.com/Arduino-Distance-Measurement-Using-Ultrasonic-Senso/
+        </a>
+      </li>
+      <li>
+        Circuit Basics. (n.d.).
+        <em>How to use an ultrasonic sensor with Arduino.</em>
+        Circuit Basics.
+        <a href="https://www.circuitbasics.com/how-to-use-an-ultrasonic-sensor-with-arduino/" target="_blank"
+          rel="noopener noreferrer">
+          https://www.circuitbasics.com/how-to-use-an-ultrasonic-sensor-with-arduino/
+        </a>
+      </li>
+      <li>
+        Last Minute Engineers. (n.d.).
+        <em>Ultrasonic sensor tutorial.</em>
+        Last Minute Engineers.
+        <a href="https://lastminuteengineers.com/ultrasonic-sensor-arduino-tutorial/" target="_blank"
+          rel="noopener noreferrer">
+          https://lastminuteengineers.com/ultrasonic-sensor-arduino-tutorial/
+        </a>
+      </li>
+    </ul>
+  </section>
+</body>
+
+</html>   

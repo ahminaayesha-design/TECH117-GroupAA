@@ -82,12 +82,14 @@
       breaches close range.</p>
 
     <h2>Goals</h2>
-    <p>This project directly aligns with the World Health Organization's Sustainable Development Goal 3: Good Health and
-      Well-Being, specifically Target 3.6, which aims to halve the number of global deaths and injuries from road
-      traffic accidents. By promoting accessible, low-cost technological interventions that enhance spatial awareness
-      and prevent collisions, this prototype supports the WHO's global strategy for safer mobility and workplace safety.
-      Developing affordable proximity alerts helps reduce preventable impact injuries, lessening the overall strain on
-      emergency medical systems and healthcare resources worldwide.</p>
+    <p> The primary objective of this project is to design and build a low-cost, real-time obstacle detection prototype capable of scanning a 
+      180-degree field of view and alerting users to nearby hazards within a defined proximity threshold (e.g., under 40 cm). Key technical goals include 
+      achieving reliable acoustic time-of-flight distance calculations, minimizing false positives through signal filtering, and delivering instantaneous visual 
+      alerts via dual-state LED indicators. 
+
+      On a broader scale, this prototype aligns with the World Health Organization’s Sustainable Development Goal 3 (Target 3.6), which aims to halve global deaths 
+      and injuries from road traffic accidents. By demonstrating an accessible, low-cost spatial awareness system, the project supports safer mobility, collision
+      prevention, and workplace hazard monitoring where commercial LiDAR or automotive radar systems are cost prohibitive. </p>
 
     <h2>System Limitations</h2>
     <ul>
@@ -97,22 +99,16 @@
           resulting in missed detections or inaccurate distance readings. </strong> 
       </li>
       <li>
-        <strong>Complex code difficulty:</strong> Writing advanced filtering algorithms to stop false alarms can be hard
-        to implement.
-        <span class="alt-solution"><strong>Alternative solution:</strong> Use basic moving average code or existing
-          Arduino libraries instead of building complex algorithms from scratch.</span>
+        <strong>Maximum Range & Blind Spots: The HC-SR04 sensor has an effective operating range of approximately 2 cm to 400 cm with a 15-degree 
+          measuring angle. Objects closer than 2 cm fall into a dead zone, and narrow objects between servo sweep intervals may go undetected. </strong> 
       </li>
       <li>
-        <strong>Time constraints:</strong> Setting up, testing, and troubleshooting might take too long to finish on
-        time.
-        <span class="alt-solution"><strong>Alternative solution:</strong> Build a minimal viable prototype first with
-          basic lights, adding advanced features only if extra time permits.</span>
+        <strong>Environmental Interference: Ambient ultrasonic noise, extreme temperature fluctuations (which alter the speed of sound in air), and physical 
+          vibrations from the micro servo motor can introduce signal noise and trigger false proximity alerts.</strong>
       </li>
       <li>
-        <strong>Hardware limits:</strong> Soft surfaces or angled objects can deflect sound and cause inaccurate
-        readings.
-        <span class="alt-solution"><strong>Alternative solution:</strong> Add simple fallback rules in the code or
-          adjust physical sensor angles during testing to improve detection reliability.</span>
+        <strong>Sweep Latency: Because the sensor is mechanically rotated by a micro servo rather than using a stationary sensor array, there is an inherent scan delay
+          between sweeps, limiting its effectiveness for tracking fast-moving obstacles. </strong> 
       </li>
     </ul>
 
@@ -122,8 +118,8 @@
     <p>It also needs to run reliably on standard 5V USB power, use very little electricity, and react instantly in
       different environments.</p>
      <ul>
-      <li>Red light for distances (< 30 cm).</li>
-      <li>Green light for distances (> 30 cm).</li>
+      <li>Red light for distances (< 10 cm).</li>
+      <li>Green light for distances (> 10 cm).</li>
     </ul>
   </section>
   

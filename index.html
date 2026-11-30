@@ -374,7 +374,8 @@ int calculateDistance(){
     <div class="code-container" style="position: relative;">
       <button class="copy-btn" onclick="copyCode('arduinoCode')"
         style="position:absolute; top:8px; right:8px; z-index:10;">Copy</button>
-      <pre class="line-numbers"><code id="arduinoCode" class="language-cpp">
+      <pre class="line-numbers">
+        <code id="arduinoCode" class="language-cpp">
 // UltraSonic Radar System
 // Author: Ahmina Ayesha
 // Oct 30th 2025
@@ -592,14 +593,7 @@ text("Zeno_Modiff", width-width*0.875, height-height*0.0277);
     </div>
   </section>
 
-  <script>
-    function copyCode(elementId) {
-      const code = document.getElementById(elementId).innerText;
-      navigator.clipboard.writeText(code).then(() => {
-        alert('Code copied to clipboard!');
-      });
-    }
-  </script>
+  
 
  <section id="conclusion">
     <h2>Conclusion & Reflections</h2>
